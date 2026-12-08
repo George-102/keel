@@ -1,0 +1,20 @@
+---
+import { logos } from 'virtual:starlight/user-images';
+import config from 'virtual:starlight/user-config';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref} class="kk-brand" translate="no">
+  {config.logo && logos.dark && (
+    <img
+      class="kk-brand-mark"
+      alt={config.logo.alt}
+      src={logos.dark.src}
+      width={logos.dark.width}
+      height={logos.dark.height}
+    />
+  )}
+  <span class="kk-brand-name">{siteTitle}</span>
+  <span class="kk-brand-tag">cli</span>
+</a>

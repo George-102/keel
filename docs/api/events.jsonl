@@ -1,0 +1,6 @@
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":1,"ts":"2026-12-01T10:00:00Z","event_type":"session_start","payload":{}}
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":2,"ts":"2026-12-01T10:00:01Z","event_type":"user_message","payload":{"role":"user","summary":"读 Cargo.toml 的 package 段"}}
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":3,"ts":"2026-12-01T10:00:02Z","event_type":"tool_call","payload":{"name":"read","target":"Cargo.toml"}}
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":4,"ts":"2026-12-01T10:00:03Z","event_type":"permission_decision","payload":{"action":"read","classifier":"safe","decision":"auto_approved","rule_name":"root-internal-free-read"}}
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":5,"ts":"2026-12-01T10:00:04Z","event_type":"tool_result","payload":{"summary":"[package] 段共 6 行","truncated":false}}
+{"schema_version":1,"session_id":"a3f2c1d0-0000-4000-8000-000000000001","seq":6,"ts":"2026-12-01T10:00:05Z","event_type":"session_end","payload":{"status":"completed"}}

@@ -1,0 +1,86 @@
+---
+const route = Astro.locals.starlightRoute;
+const { data } = route.entry;
+const { title = data.title, tagline, actions = [] } = data.hero || {};
+
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const withBase = (href: string) =>
+  href.startsWith('/') && !href.startsWith('//')
+    ? href.startsWith(base) ? href : `${base.replace(/\/$/, '')}${href}`
+    : href;
+
+const variants: Record<string, string> = {
+  primary: 'kk-btn kk-btn--primary',
+  secondary: 'kk-btn kk-btn--ghost',
+  minimal: 'kk-btn kk-btn--ghost',
+};
+---
+
+<div class="kk-hero">
+  <div class="kk-hero-inner">
+    <div>
+      <span class="kk-eyebrow">开源入口 · 本地优先</span>
+      <h1 class="kk-title" id="_top">{title}</h1>
+      {tagline && <p class="kk-lede">{tagline}</p>}
+
+      {actions.length > 0 && (
+        <div class="kk-cta">
+          {actions.map((action) => (
+            <a class={variants[action.variant ?? 'primary'] ?? variants.primary} href={withBase(action.link)}>
+              {action.text}
+              {action.variant !== 'minimal' && <span aria-hidden="true">→</span>}
+            </a>
+          ))}
+        </div>
+      )}
+
+      <div class="kk-hero-meta">
+        <span>Windows / macOS / Linux</span>
+        <span>零远程遥测</span>
+        <span>全量 trace 可审计</span>
+      </div>
+    </div>
+
+    <div class="kk-term" aria-label="keel 终端演示">
+      <div class="kk-term-bar">
+        <span class="kk-term-dot"></span>
+        <span class="kk-term-dot"></span>
+        <span class="kk-term-dot"></span>
+        <span class="kk-term-title">~/project — keel</span>
+      </div>
+      <div class="kk-term-body">
+        <div class="ln"><span class="p">$</span> <span class="u">keel</span></div>
+        <div class="ln"><span class="c">keel 0.1.0 · deepseek-chat · 请求批准</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="p">❯</span> <span class="u">找出 src/ 下所有 TODO，按文件分组</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="p">●</span> grep <span class="c">pattern="TODO" path="src/"</span></div>
+        <div class="ln">  <span class="g">✓</span> <span class="c">12 处匹配 · 5 个文件</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="p">●</span> read <span class="c">path="src/agent/loop.rs"</span></div>
+        <div class="ln">  <span class="g">✓</span> <span class="c">已读取 · 正文只留摘要入 trace</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="y">⚠</span> <span class="y">需要审批</span> <span class="c">执行 cargo test --quiet</span></div>
+        <div class="ln">  <span class="c">[ 批准 ]  [ 拒绝 ]  [ 查看命令 ]</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="g">✓</span> 完成 · <span class="c">3 个文件已修改，未拒绝即默认接受</span></div>
+        <div class="ln"> </div>
+        <div class="ln"><span class="p">❯</span> <span class="c">_</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ln {
+    display: block;
+    white-space: pre-wrap;
+  }
+
+  .kk-term-body {
+    white-space: normal;
+  }
+</style>

@@ -1,0 +1,16 @@
+# 用户级配置示例：~/.keel/config.toml
+# key 只写环境变量名，明文 key 不进配置文件。
+
+default_profile = "deepseek"
+
+[agent]
+approval_mode = "ask"
+context_keep_turns = 6
+
+[model.deepseek]
+provider = "openai_compat"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+key_env = "KEEL_KEY_DEEPSEEK"
+context_window = 65536
+thinking = "off"

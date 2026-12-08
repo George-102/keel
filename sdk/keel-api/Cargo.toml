@@ -1,0 +1,8 @@
+[package]
+name = "keel-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "keel 公开契约：事件类型、权限裁决类型与端口 trait"

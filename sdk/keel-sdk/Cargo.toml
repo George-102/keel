@@ -1,0 +1,11 @@
+[package]
+name = "keel-sdk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "keel 公开 SDK：mock 适配器与 demo runner"
+
+[dependencies]
+keel-api = { path = "../keel-api" }

@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "sdk/keel-api",
+    "sdk/keel-sdk",
+]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2021"
+rust-version = "1.85"
+authors = ["keel contributors"]
+repository = "https://github.com/Flow-Locus/keel"
+
+[profile.release]
+lto = "thin"

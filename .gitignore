@@ -1,0 +1,21 @@
+/target/
+**/target/
+*.pdb
+*.log
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# docs site
+site/node_modules/
+site/dist/
+site/.astro/
+
+# local screenshots
+.shots/

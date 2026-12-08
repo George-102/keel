@@ -1,0 +1,103 @@
+---
+title: 快速开始
+description: 三步装好 keel，在真实项目里跑通第一轮问答。
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+这一页只走最短路径。装好、跑起来、看 trace。
+
+## 1. 安装
+
+<Tabs>
+  <TabItem label="macOS / Linux">
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Flow-Locus/keel/main/scripts/install.sh | sh
+```
+
+  </TabItem>
+  <TabItem label="Windows">
+
+```powershell
+irm https://raw.githubusercontent.com/Flow-Locus/keel/main/scripts/install.ps1 | iex
+```
+
+  </TabItem>
+</Tabs>
+
+验证：
+
+```bash
+keel --version
+```
+
+更多安装方式（手动下载、升级、卸载）见 [安装](/install)。
+
+## 2. 配置模型
+
+首次启动会引导你写入用户配置 `~/.keel/config.toml`。key 只写**环境变量名**，明文 key 不进配置文件：
+
+```toml
+default_profile = "deepseek"
+
+[model.deepseek]
+provider = "openai_compat"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+key_env = "KEEL_KEY_DEEPSEEK"
+context_window = 65536
+```
+
+然后在 shell 里导出对应变量：
+
+```bash
+export KEEL_KEY_DEEPSEEK="sk-..."
+```
+
+Windows PowerShell：
+
+```powershell
+$env:KEEL_KEY_DEEPSEEK = "sk-..."
+```
+
+## 3. 启动会话
+
+```bash
+cd your-project
+keel
+```
+
+试几个问题：
+
+```text
+❯ 这个项目用什么语言？
+❯ 帮我找到所有 TODO 注释
+❯ 解释 src/main.rs 做了什么
+```
+
+一轮回答结束后，keel 会把工具调用、权限裁决与结果一起写进本机会话与 trace。
+
+## 4. 查看 trace
+
+```bash
+keel export --all -o keel-trace/
+```
+
+每行一个事件，可用 `jq` 过滤：
+
+```bash
+jq 'select(.event_type == "permission_decision")' keel-trace/*.jsonl
+```
+
+## 非交互用法
+
+适合 CI 与脚本：
+
+```bash
+keel run -p "读 Cargo.toml 的 package 段"
+```
+
+:::tip[下一步]
+模式、快捷键、斜杠命令见 [交互与命令](/usage)；权限边界见 [权限与审批](/security)。
+:::

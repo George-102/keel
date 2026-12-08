@@ -1,0 +1,27 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const year = new Date().getFullYear();
+const repo = 'https://github.com/Flow-Locus/keel';
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<Default />
+
+<div class="kk-footer">
+  <div class="kk-footer-inner">
+    <div>
+      <strong style="color: var(--kk-text);">keel</strong>
+      <span style="color: var(--kk-dim);"> · 终端优先的编码 agent CLI</span>
+    </div>
+    <nav class="kk-footer-links">
+      <a href={`${base}overview`}>文档</a>
+      <a href={`${base}install`}>安装</a>
+      <a href={`${base}changelog`}>更新日志</a>
+      <a href={repo} target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <div style="color: var(--kk-dim);">© {year} keel · 未授予开源许可证</div>
+  </div>
+</div>

@@ -1,0 +1,161 @@
+---
+title: keel
+description: keel 是终端优先的编码 agent CLI：在本地终端理解代码库、回答问题、调用工具，并留下可审计的 trace。
+template: splash
+hero:
+  title: 终端里的编码 agent
+  tagline: keel 在你的本地终端理解代码库、回答问题、调用只读工具、执行受控命令——并且把每一步都写进可审计的 trace。不接管你的编辑器，也不上传你的代码。
+  actions:
+    - text: 开始使用
+      link: /quickstart
+      variant: primary
+    - text: 安装 keel
+      link: /install
+      variant: secondary
+tableOfContents: false
+---
+
+import { Tabs, TabItem, Card, CardGrid } from '@astrojs/starlight/components';
+import Shot from '../../components/Shot.astro';
+
+export const L = (p) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${p}`;
+
+<div class="kk-landing">
+
+<div class="kk-section" style="padding-top: 0;">
+  <div class="kk-install">
+    <div class="kk-install-head">
+      <span>一行命令安装</span>
+      <span>v0.1.0 · GitHub Release</span>
+    </div>
+    <Tabs>
+      <TabItem label="macOS / Linux">
+        ```bash
+        curl -fsSL https://raw.githubusercontent.com/Flow-Locus/keel/main/scripts/install.sh | sh
+        ```
+      </TabItem>
+      <TabItem label="Windows">
+        ```powershell
+        irm https://raw.githubusercontent.com/Flow-Locus/keel/main/scripts/install.ps1 | iex
+        ```
+      </TabItem>
+    </Tabs>
+  </div>
+</div>
+
+<div class="kk-section">
+  <div class="kk-section-head">
+    <span class="kk-kicker">能力</span>
+    <h2>够用的 agent，克制的权限</h2>
+    <p>keel 只做四件事：读你的代码、答你的问题、执行你批准的命令、把过程留成证据。剩下的交给你的终端和 Git。</p>
+  </div>
+
+  <div class="kk-grid">
+    <a class="kk-card" href={L('tools')}>
+      <span class="kk-card-icon">read / glob / grep</span>
+      <h3>代码理解</h3>
+      <p>按文件读取、按模式定位、按内容检索。只读工具默认可用，输出带截断摘要，不把整份源码塞进上下文。</p>
+    </a>
+    <a class="kk-card" href={L('security')}>
+      <span class="kk-card-icon">approval</span>
+      <h3>逐次审批</h3>
+      <p>危险命令永远问一次，没有"目录级永久豁免"。文件修改保留接受流：显式拒绝即字节级还原。</p>
+    </a>
+    <a class="kk-card" href={L('privacy')}>
+      <span class="kk-card-icon">.env / keys</span>
+      <h3>隐私硬保护</h3>
+      <p>内置隐私基线优先于任何模式。读取 <code>.env</code>、密钥、证书必须单独征得同意，仅本次有效。</p>
+    </a>
+    <a class="kk-card" href={L('trace')}>
+      <span class="kk-card-icon">seq / jsonl</span>
+      <h3>可审计 trace</h3>
+      <p>每次工具调用、权限裁决、错误与状态变化都有事件，按递增 <code>seq</code> 排序，可导出 JSONL。</p>
+    </a>
+    <a class="kk-card" href={L('models')}>
+      <span class="kk-card-icon">openai / anthropic</span>
+      <h3>自带模型</h3>
+      <p>OpenAI 兼容端点、Anthropic 原生协议、本地 Ollama / vLLM，多 profile 会话内切换。</p>
+    </a>
+    <a class="kk-card" href={L('sdk')}>
+      <span class="kk-card-icon">keel-api</span>
+      <h3>稳定扩展点</h3>
+      <p>公开契约与 SDK 只依赖标准库：事件、权限裁决、工具名与端口 trait 都可独立编译验证。</p>
+    </a>
+  </div>
+</div>
+
+<div class="kk-section">
+  <div class="kk-split">
+    <div>
+      <span class="kk-kicker">安全模型</span>
+      <h3>agent 的写权限是派生权限，裁决权永远在你</h3>
+      <p>三档工作模式控制"问不问"，读取安全档控制"能不能读"。两者正交，切换时状态栏始终显示当前档位。</p>
+      <ul class="kk-list">
+        <li>请求批准 <span>— 目录外文件、联网、命令逐次询问</span></li>
+        <li>自动审批 <span>— 审查 agent 判定，可疑升级人工</span></li>
+        <li>完全访问 <span>— 仍保留文件修改接受流，须二次确认开启</span></li>
+      </ul>
+    </div>
+    <div>
+      <Shot name="approval" alt="keel 危险命令审批界面" caption="危险命令审批：命令全文 + 风险高亮 + 影响范围" />
+    </div>
+  </div>
+</div>
+
+<div class="kk-section">
+  <div class="kk-section-head">
+    <span class="kk-kicker">界面</span>
+    <h2>长在终端里的工作流</h2>
+    <p>流式回答、中断恢复、多行输入、会话列表。没有侧边面板，没有悬浮窗，只有一条可滚动的对话流。</p>
+  </div>
+
+  <div class="kk-shots">
+    <Shot name="repl-idle" alt="keel 交互会话空闲界面" caption="01 · 交互会话 · 会话头与输入提示" />
+    <Shot name="working" alt="keel 工作流展示界面" caption="02 · 工具调用与流式输出" />
+    <Shot name="privacy-approval" alt="keel 隐私文件读取征询界面" caption="03 · 隐私文件读取 · 仅本次 / 拒绝" />
+    <Shot name="mode-switch" alt="keel 工作模式切换界面" caption="04 · 模式切换 · 状态栏同步" />
+  </div>
+</div>
+
+<div class="kk-section">
+  <div class="kk-stats" id="stats">
+    <div class="kk-stat"><strong>0</strong><span>远程遥测</span></div>
+    <div class="kk-stat"><strong>0</strong><span>会话上传</span></div>
+    <div class="kk-stat"><strong>3</strong><span>平台支持</span></div>
+    <div class="kk-stat"><strong>100%</strong><span>事件带 seq 留痕</span></div>
+  </div>
+</div>
+
+<div class="kk-section">
+  <div class="kk-section-head">
+    <span class="kk-kicker">文档</span>
+    <h2>从装好到跑通</h2>
+  </div>
+  <CardGrid>
+    <Card title="快速开始" icon="rocket">
+      三步装好并跑通第一轮问答：<a href={L('quickstart')}>快速开始</a>。
+    </Card>
+    <Card title="工作模式" icon="approve-check">
+      理解审批档位与读取安全档的区别：<a href={L('modes')}>工作模式</a>。
+    </Card>
+    <Card title="trace 审计" icon="document">
+      事件类型、脱敏规则与导出方式：<a href={L('trace')}>trace 审计</a>。
+    </Card>
+    <Card title="插件与 SDK" icon="puzzle">
+      面向 `keel-api` 编程，不碰内部实现：<a href={L('plugins')}>插件</a> / <a href={L('sdk')}>SDK</a>。
+    </Card>
+  </CardGrid>
+</div>
+
+<div class="kk-final">
+  <div>
+    <h2>先在你自己的仓库里跑一轮</h2>
+    <p>不需要注册账号，不需要云端工作区。装好之后 <code>cd</code> 进项目，输入 <code>keel</code>。</p>
+  </div>
+  <div class="kk-cta" style="margin: 0;">
+    <a class="kk-btn kk-btn--primary" href={L('install')}>安装 →</a>
+    <a class="kk-btn kk-btn--ghost" href="https://github.com/Flow-Locus/keel" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div>
+
+</div>
